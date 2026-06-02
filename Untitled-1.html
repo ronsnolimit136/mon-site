@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eleve</title>
+</head>
+<body>
+  <h1>Eleve</h1>
+  <p><strong>Tuaula Aaron TproCIEL</strong></p>
+
+  <p id="heure"></p>
+
+  <script>
+    function afficherHeureNC() {
+      const maintenant = new Date();
+      const options = {
+        timeZone: "Pacific/Noumea",
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      };
+      document.getElementById("heure").textContent =
+        maintenant.toLocaleString("fr-FR", options);
+    }
+
+    afficherHeureNC();
+    setInterval(afficherHeureNC, 1000);
+  </script>
+</body>
+</html>
